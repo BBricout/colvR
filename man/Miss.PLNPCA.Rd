@@ -24,7 +24,7 @@ either \code{n x d} (rowwise) or \code{(n*p) x d} (vectorized to match
 \code{\link{Init}}; if \code{NULL}, they are initialized internally.}
 
 \item{config}{Optional optimizer configuration; if \code{NULL}, defaults to
-\code{PLNPCA_param()$config_optim}.}
+\code{PLNPCA_param(backend = "nlopt")$config_optim}.}
 }
 \value{
 A list with components:

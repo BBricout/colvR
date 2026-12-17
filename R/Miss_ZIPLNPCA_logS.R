@@ -15,7 +15,7 @@
 #'   initialized by \code{\link{Init_ZIP}}. If provided, it must include a
 #'   positive \code{S}; the function internally adds \code{logS <- log(S)}.
 #' @param config Optional list of optimizer controls. If \code{NULL}, defaults
-#'   to \code{PLNPCA_param()$config_optim}.
+#'   to \code{PLNPCA_param(backend = "nlopt")$config_optim}.
 #' @param tolxi Numeric tolerance for the Jaakkola‑type \eqn{\xi} updates in the
 #'   logistic bound (default \code{1e-4}).
 #' @param tolLogS Numeric upper bound applied to \code{logS} (box constraint).
@@ -85,7 +85,7 @@ Miss.ZIPLNPCA.logS <- function(Y, # Table de comptages n*p qui peut contenir des
   d <- ncol(X)
   
   if (is.null(params)){params <- Init_ZIP(Y, X, q)}
-  if (is.null(config)){config <- PLNPCA_param()$config_optim}
+  if (is.null(config)){config <- PLNPCA_param(backend = "nlopt")$config_optim}
   if (is.null(tolxi)){tolxi <- 1e-04}
   if (is.null(tolLogS)){tolLogS <- Inf}
   
