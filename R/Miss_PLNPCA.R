@@ -21,7 +21,7 @@
 #' @param params Optional initial parameters (list) typically produced by
 #'   \code{\link{Init}}; if \code{NULL}, they are initialized internally.
 #' @param config Optional optimizer configuration; if \code{NULL}, defaults to
-#'   \code{PLNPCA_param()$config_optim}.
+#'   \code{PLNPCA_param(backend = "nlopt")$config_optim}.
 #' @param O Optional numeric \code{n x p} matrix of offsets (default: zeros).
 #' @param w Optional numeric vector of length \code{n} with observation weights
 #'   (default: all ones).
@@ -78,7 +78,7 @@ Miss.PLNPCA <- function(Y, # Table de comptages n*p qui peut contenir des donné
   p <- ncol(Y)
 
   if (is.null(params)){params <- Init(Y, X, q)}
-  if (is.null(config)){config <- PLNPCA_param()$config_optim}
+  if (is.null(config)){config <- PLNPCA_param(backend = "nlopt")$config_optim}
   if (is.null(O)){O <- matrix(0, nrow = n, ncol = p)}
   if (is.null(w)){w <- rep(1,n)}
 

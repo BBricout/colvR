@@ -1,3 +1,12 @@
+# colvR (development version)
+
+## Changes
+* `Miss.PLNPCA()` and `Miss.ZIPLNPCA.logS()` now request the configuration of the
+  `"nlopt"` backend explicitly, with `PLNPCA_param(backend = "nlopt")$config_optim`:
+  PLNmodels 1.4.0 makes `"builtin"` the default backend of `PLNPCA_param()`, whose
+  configuration has no `algorithm` entry. This works with earlier versions of PLNmodels
+  as well.
+
 # colvR 0.2.2
 ## Changes
 * Removed internal test function cpp_test_packing() which triggered a -Wmismatched-new-delete warning with GCC 16.
